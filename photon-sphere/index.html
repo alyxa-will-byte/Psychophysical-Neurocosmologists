@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Photon Sphere · Neurocosmologicon</title>
+  <meta name="description" content="Field note 01: the radius at which light orbits a singularity, for Schwarzschild, Reissner-Nordstrom and Kerr black holes, with an interactive lab.">
+  <meta name="theme-color" content="#05040a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305040a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23b44fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2300ff8c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">NEURO<span>COSMO</span>LOGICON</a>
+    <ul>
+      <li><a href="/#volumes">Volumes</a></li>
+      <li><a href="/#field-notes" aria-current="page">Field notes</a></li>
+      <li><a href="https://alyxrbytes.pro">alyxrbytes.pro</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="hero" style="padding-bottom:20px">
+    <div class="wrap">
+      <span class="eyebrow">Field note 01</span>
+      <h1 class="glitch" data-text="PHOTON SPHERE" style="font-size:clamp(46px,12vw,104px)">PHOTON SPHERE</h1>
+      <p class="lede sub">The radius where light itself gets stuck in orbit around a singularity.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">The short answer</span>
+      <h2>Yes, there is a relation</h2>
+      <p>For a non-rotating, uncharged black hole the photon sphere sits at exactly one and a half times the horizon radius. Units below use <span class="mono">M = GM/c&sup2;</span>, so the Schwarzschild radius is <span class="mono">r<sub>s</sub> = 2M</span>.</p>
+      <div class="eq">r<sub>ph</sub> = 3GM/c&sup2; = 1.5 r<sub>s</sub></div>
+      <p>It scales linearly with mass and does not depend on anything else. The orbit is unstable: nudge a photon inward and it spirals in, nudge it outward and it escapes.</p>
+      <div class="eq">b<sub>c</sub> = 3&radic;3 GM/c&sup2; &asymp; 5.196 GM/c&sup2;</div>
+      <p>The critical impact parameter <span class="mono">b<sub>c</sub></span> sets the apparent size of the shadow seen from far away.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Derivation</span>
+      <h2>From the null geodesic</h2>
+      <p>For light on a circular orbit in a static metric with lapse function <span class="mono">f(r)</span>, the radial effective potential is:</p>
+      <div class="eq">V<sub>eff</sub> = f(r) &middot; L&sup2; / r&sup2;</div>
+      <p>A circular orbit needs the potential to be stationary there. That gives the general condition, valid for any metric of this form, including modified or quantum-corrected ones:</p>
+      <div class="eq">d/dr [ f(r) / r&sup2; ] = 0 &nbsp;&rArr;&nbsp; r f&prime;(r) = 2 f(r)</div>
+      <p>Put in Schwarzschild, <span class="mono">f = 1 &minus; 2M/r</span>, and the condition collapses to <span class="mono">r = 3M</span>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Three cases</span>
+      <h2>Charge and spin</h2>
+      <div class="scroll-x">
+      <table>
+        <thead><tr><th>Type</th><th>Photon sphere radius</th></tr></thead>
+        <tbody>
+          <tr><td>Schwarzschild</td><td>3M</td></tr>
+          <tr><td>Reissner&ndash;Nordstr&ouml;m</td><td>[ 3M + &radic;(9M&sup2; &minus; 8Q&sup2;) ] / 2</td></tr>
+          <tr><td>Kerr, equatorial</td><td>2M [ 1 + cos( (2/3) arccos(&mp;a/M) ) ]</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>In the Kerr formula the upper sign is the prograde orbit and the lower sign is the retrograde one. Key limits:</p>
+      <ul class="mono" style="padding-left:18px;font-size:15px">
+        <li>No charge or spin: both give 3M.</li>
+        <li>Extremal charge (Q = M): the photon sphere falls to 2M, where the horizon is at M.</li>
+        <li>Maximal spin (a = M): prograde orbit drops to M and meets the horizon; retrograde grows to 4M.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="wrap">
+      <span class="eyebrow">Interactive</span>
+      <h2>The lab</h2>
+      <p class="dim">Pick a black hole, drag the sliders, and watch the rings move. Everything is in units of M.</p>
+      <div class="lab">
+        <canvas id="lab-canvas" width="720" height="720" aria-label="Diagram of horizon and photon sphere radii"></canvas>
+        <div class="legend">
+          <span><i style="background:#ff4fa3"></i>horizon</span>
+          <span><i style="background:#00ff8c"></i>photon sphere (prograde)</span>
+          <span><i style="background:#b44fff"></i>photon sphere (retrograde)</span>
+        </div>
+        <div class="controls">
+          <div>
+            <label for="metric">Black hole type</label>
+            <select id="metric">
+              <option value="schw">Schwarzschild (no spin, no charge)</option>
+              <option value="rn">Reissner-Nordstrom (charged)</option>
+              <option value="kerr">Kerr (spinning, equatorial)</option>
+            </select>
+          </div>
+          <div id="param-wrap" hidden>
+            <label for="param"><span id="param-name">Charge Q / M</span>: <span id="param-val">0.00</span></label>
+            <input id="param" type="range" min="0" max="1" step="0.01" value="0">
+          </div>
+        </div>
+        <div class="readout">
+          <div><span class="k">Horizon r<sub>+</sub></span><span class="val" id="o-h">2.000</span></div>
+          <div><span class="k">Photon sphere</span><span class="val" id="o-p">3.000</span></div>
+          <div><span class="k">Ratio r<sub>ph</sub> / r<sub>+</sub></span><span class="val" id="o-r">1.500</span></div>
+          <div><span class="k">Critical impact b<sub>c</sub></span><span class="val" id="o-b">5.196</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow">Open thread</span>
+      <h2>Toward the fold</h2>
+      <div class="note">
+        <span class="mono">Next</span>
+        Re-run the condition <span class="mono">r f&prime;(r) = 2 f(r)</span> with a quantum-corrected lapse function and see how the photon sphere shifts. That is the bridge into the wider Neurocosmologicon.
+      </div>
+      <p><a href="/">&larr; Back to the Neurocosmologicon</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Alyxa Wildes &middot; While We Wild</span>
+    <span>observe &middot; decode &middot; enter</span>
+  </div>
+</footer>
+
+<script src="/js/main.js" defer></script>
+<script src="/js/photon-lab.js" defer></script>
+</body>
+</html>
